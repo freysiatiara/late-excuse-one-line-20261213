@@ -1,4 +1,6 @@
-# One Line: The Funniest Excuse for Being Late
+# late-excuse-one-line-20261213
+
+One Line: The Funniest Excuse for Being Late
 
 Entry for the make.fun bounty: https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64
 
