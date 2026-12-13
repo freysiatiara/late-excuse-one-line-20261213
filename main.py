@@ -20,12 +20,17 @@ def output_path():
 def main():
     assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
     assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+    assert LINE == LINE.strip(), "entry must not have leading/trailing whitespace"
     path = output_path()
     parent = os.path.dirname(os.path.abspath(path))
     os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+    expected = (LINE + "\n").encode("utf-8")
+    with open(path, "wb") as handle:
+        handle.write(expected)
     os.chmod(path, 0o644)
+    with open(path, "rb") as handle:
+        written = handle.read()
+    assert written == expected, "written output must round-trip byte-identically"
 
 
 if __name__ == "__main__":
